@@ -505,7 +505,7 @@ The framework includes two complete example implementations:
 
 For more complex examples, see:
 - `src/agents/external_api_agent/` - Original external API implementation
-- `src/agents/iris_classifier/` - ML model implementation
+- `src/agents/external_agent/agents/iris_classifier/` - ML model implementation using framework
 
 ---
 

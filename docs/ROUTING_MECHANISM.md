@@ -308,7 +308,7 @@ Each specialized agent processes the query according to its capabilities:
 - Processes image through BLIP model
 - Generates descriptive caption
 
-#### Iris Classifier Agent (`src/agents/iris_classifier/agent.py`)
+#### Iris Classifier Agent (`src/agents/external_agent/agents/iris_classifier/agent.py`)
 - Parses query to extract feature values (JSON, list, or space-separated)
 - Runs prediction through Random Forest model
 - Returns classification result with probabilities

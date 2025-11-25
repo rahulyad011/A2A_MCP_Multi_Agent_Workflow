@@ -22,7 +22,20 @@ agent:
         - "Classify iris with sepal length 6.5, sepal width 3.0, petal length 5.2, petal width 2.0"
   
   agent_config:
-    model_path: "./src/agents/iris_classifier/models/iris_rf_model.pkl"
-    n_estimators: 100
-    random_state: 42
+    # Agent type determines which handler to use
+    agent_type: "ml_model"
+    
+    # Handler-specific configuration
+    handler_config:
+      # ML Model configuration
+      model_path: "./src/agents/external_agent/agents/iris_classifier/models/iris_rf_model.pkl"
+      model_type: "sklearn"  # sklearn, pytorch, tensorflow, onnx
+      preprocess: "auto"  # auto, custom, none
+    
+    # Input/Output transformation
+    input_transformation:
+      type: "custom"  # Using custom transformation for iris-specific parsing
+    
+    output_transformation:
+      type: "custom"  # Using custom transformation for iris-specific formatting
 

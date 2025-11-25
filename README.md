@@ -38,7 +38,9 @@ multi_agent_a2a/
 │   ├── agents/              # Agent implementations
 │   │   ├── simple_rag/      # RAG Agent (port 10002)
 │   │   ├── image_caption/   # Image Caption Agent (port 10004)
-│   │   ├── iris_classifier/ # ML Pipeline Agent (port 10005)
+│   │   ├── external_agent/  # External Agent Framework
+│   │   │   └── agents/
+│   │   │       └── iris_classifier/ # ML Pipeline Agent (port 10005)
 │   │   ├── orchestrator/   # Orchestrator Agent (port 10003)
 │   │   └── external_agent/  # External Agent Framework
 │   │       ├── base/        # Base classes
@@ -70,8 +72,9 @@ multi_agent_a2a/
 ### 3. Iris Classifier Agent (Port 10005)
 - ML pipeline for iris flower classification
 - Random Forest classifier (scikit-learn)
-- **Train model first**: `uv run src/agents/iris_classifier/train.py`
-- Entry: `uv run src/agents/iris_classifier/main.py`
+- Uses External Agent Framework with custom transformations
+- **Train model first**: `uv run src/agents/external_agent/agents/iris_classifier/train.py`
+- Entry: `uv run src/agents/external_agent/agents/iris_classifier/main.py`
 
 ### 4. Orchestrator Agent (Port 10003)
 - LLM-based intelligent routing to specialized agents
@@ -191,8 +194,8 @@ cp -r src/agents/external_api_agent src/agents/your_agent_name
 4. Add to orchestrator config: `config/orchestrator.yaml`
 
 See existing agents for reference:
-- `iris_classifier/` - ML model integration
-- `external_api_agent/` - REST API integration
+- `external_agent/agents/iris_classifier/` - ML model integration (using framework)
+- `external_agent/agents/rest_api_example/` - REST API example (using framework)
 - `simple_rag/` - Vector database integration
 
 ## 📦 Dependencies

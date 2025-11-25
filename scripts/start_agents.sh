@@ -201,7 +201,7 @@ echo ""
 
 # Start Iris Classifier Agent in background
 echo -e "${BLUE}3. Starting Iris Classifier Agent (port 10005)...${NC}"
-nohup uv run src/agents/iris_classifier/main.py > "$IRIS_LOG" 2>&1 &
+nohup uv run src/agents/external_agent/agents/iris_classifier/main.py > "$IRIS_LOG" 2>&1 &
 echo $! > "$IRIS_PID"
 echo -e "   Log: $IRIS_LOG"
 echo -e "   PID: $(cat $IRIS_PID)"

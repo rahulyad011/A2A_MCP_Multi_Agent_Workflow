@@ -1,4 +1,4 @@
-"""Main entry point for the Iris Classifier Agent server."""
+"""Main entry point for Iris Classifier agent server."""
 from a2a.server.apps import A2AStarletteApplication
 from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
@@ -7,18 +7,17 @@ from a2a.types import (
     AgentCard,
     AgentSkill,
 )
-from src.agents.iris_classifier.executor import IrisClassifierAgentExecutor
+
+from src.agents.external_agent.agents.iris_classifier.executor import IrisClassifierExecutor
 from src.utils.config_loader import ConfigLoader
+
+AGENT_NAME = "iris_classifier"
 
 
 def create_agent_card_from_config() -> AgentCard:
-    """Create agent card from configuration file.
-    
-    Returns:
-        AgentCard object
-    """
+    """Create agent card from configuration file."""
     config_loader = ConfigLoader()
-    agent_config = config_loader.load_agent_config("iris_classifier")
+    agent_config = config_loader.load_agent_config(AGENT_NAME)
     
     # Convert skills from config
     skills = []
@@ -57,10 +56,8 @@ if __name__ == '__main__':
         agent_card = create_agent_card_from_config()
         print(f"[DEBUG] Agent Card: {agent_card.name}")
         print(f"[DEBUG] Agent URL: {agent_card.url}")
-        print(f"[DEBUG] Streaming enabled: {agent_card.capabilities.streaming}")
     except Exception as e:
         print(f"[DEBUG] Warning: Could not load config, using defaults: {e}")
-        # Fallback to default configuration
         skill = AgentSkill(
             id='iris_classification',
             name='Iris Flower Classification',
@@ -84,31 +81,29 @@ if __name__ == '__main__':
             skills=[skill],
         )
     
-    # Create request handler with the agent executor
-    print("[DEBUG] Creating request handler...")
+    # Create request handler
     request_handler = DefaultRequestHandler(
-        agent_executor=IrisClassifierAgentExecutor(),
+        agent_executor=IrisClassifierExecutor(),
         task_store=InMemoryTaskStore(),
     )
     
     # Create A2A server application
-    print("[DEBUG] Creating A2A server application...")
     server = A2AStarletteApplication(
         agent_card=agent_card, http_handler=request_handler
     )
     
-    # Get port from config or use default
+    # Get port from config
     try:
         config_loader = ConfigLoader()
-        agent_config = config_loader.load_agent_config("iris_classifier")
+        agent_config = config_loader.load_agent_config(AGENT_NAME)
         port = agent_config.port
     except Exception:
-        port = 10005  # Default port
+        port = 10005
     
     # Start the server
     print(f"[DEBUG] Starting server on http://0.0.0.0:{port}")
     print("=" * 60)
-    print("🌺 Iris Classifier Agent is running!")
+    print(f"🌺 {agent_card.name} is running!")
     print("=" * 60)
     print(f"Access the agent at: http://localhost:{port}")
     print()
@@ -118,9 +113,10 @@ if __name__ == '__main__':
     print('  - 5.1 3.5 1.4 0.2')
     print()
     print("⚠️  Note: Make sure to train the model first:")
-    print("   python src/agents/iris_classifier/train.py")
+    print("   python src/agents/external_agent/agents/iris_classifier/train.py")
     print("=" * 60)
     
     import uvicorn
     uvicorn.run(server.build(), host='0.0.0.0', port=port)
+
 
