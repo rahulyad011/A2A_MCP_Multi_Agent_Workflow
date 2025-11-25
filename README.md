@@ -39,11 +39,18 @@ multi_agent_a2a/
 │   │   ├── simple_rag/      # RAG Agent (port 10002)
 │   │   ├── image_caption/   # Image Caption Agent (port 10004)
 │   │   ├── iris_classifier/ # ML Pipeline Agent (port 10005)
-│   │   └── orchestrator/   # Orchestrator Agent (port 10003)
+│   │   ├── orchestrator/   # Orchestrator Agent (port 10003)
+│   │   └── external_agent/  # External Agent Framework
+│   │       ├── base/        # Base classes
+│   │       ├── handlers/    # Handler implementations
+│   │       ├── agents/     # Agent instances
+│   │       └── templates/  # Agent templates
 │   └── utils/               # Shared utilities
 ├── config/
 │   ├── agents/              # Agent configuration files
 │   └── orchestrator.yaml    # Orchestrator configuration
+├── docs/                    # Documentation
+│   └── EXTERNAL_AGENT_FRAMEWORK.md  # Framework reference
 ├── scripts/                 # Utility scripts
 ├── tests/                   # Test scripts
 └── app.py                   # Streamlit web interface
@@ -69,6 +76,12 @@ multi_agent_a2a/
 ### 4. Orchestrator Agent (Port 10003)
 - LLM-based intelligent routing to specialized agents
 - Entry: `uv run src/agents/orchestrator/main_host.py`
+
+### 5. External Agents (Framework)
+- Plug-and-play framework for creating external agents
+- Supports REST API, ML Model, Software Service, and External API types
+- **Quick Start**: See `src/agents/external_agent/README.md` for detailed usage
+- **Framework Reference**: See `docs/EXTERNAL_AGENT_FRAMEWORK.md` for architecture and internals
 
 ## 🧪 Testing
 
@@ -123,13 +136,42 @@ Orchestrator configuration: `config/orchestrator.yaml`
 
 ## 🛠️ Adding New Agents
 
-### For External Applications/REST APIs
+### Using the External Agent Framework (Recommended)
+
+The **External Agent Framework** provides a plug-and-play system for creating external agents with minimal code. It supports multiple agent types and handles all the boilerplate automatically.
+
+**Supported Agent Types:**
+- REST API agents
+- ML Model agents
+- Software Service agents (databases, queues, caches)
+- External API agents (OpenAI, Anthropic, etc.)
+
+**Quick Start:**
+```bash
+# Create a new agent using the helper script
+./scripts/create_external_agent.sh my_agent rest_api
+
+# Edit the configuration
+vim config/agents/my_agent.yaml
+
+# Run the agent
+python src/agents/external_agent/agents/my_agent/main.py
+```
+
+**Documentation:**
+- **Usage Guide**: `src/agents/external_agent/README.md` - Quick start and usage instructions
+- **Framework Reference**: `docs/EXTERNAL_AGENT_FRAMEWORK.md` - Architecture, code flow, and internals
+
+**Example Agents:**
+- `src/agents/external_agent/agents/rest_api_example/` - REST API example
+- `src/agents/external_agent/agents/ml_model_example/` - ML Model example
+
+### For External Applications/REST APIs (Legacy Method)
 
 **Complete guide and sample implementation available!**
 
 1. **Review the sample**: `src/agents/external_api_agent/` - Complete working example
 2. **Read documentation**: `docs/INTEGRATING_EXTERNAL_APPS.md` - Step-by-step guide
-3. **Use checklist**: `docs/INTEGRATION_CHECKLIST.md` - Integration checklist
 
 **Quick start:**
 ```bash
@@ -141,7 +183,7 @@ cp -r src/agents/external_api_agent src/agents/your_agent_name
 # Register in config/orchestrator.yaml
 ```
 
-### For New Agents (General)
+### For Custom Agents (General)
 
 1. Create agent directory: `src/agents/your_agent/`
 2. Create three files: `agent.py`, `executor.py`, `main.py`

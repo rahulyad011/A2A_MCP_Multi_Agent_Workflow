@@ -1,0 +1,43 @@
+agent:
+  name: "ML Model Example Agent"
+  description: "Example ML model agent using the external agent framework"
+  version: "1.0.0"
+  port: 10009
+  url: "http://localhost:10009"
+  
+  capabilities:
+    streaming: true
+    input_modes: ["text"]
+    output_modes: ["text"]
+  
+  skills:
+    - id: "ml_inference"
+      name: "ML Model Inference"
+      description: "Run inference using ML models (sklearn, PyTorch, TensorFlow, ONNX)"
+      tags: ["ml", "model", "inference", "prediction", "ai"]
+      examples:
+        - "Predict with model: [5.1, 3.5, 1.4, 0.2]"
+        - "Run inference on: {'features': [1, 2, 3, 4]}"
+        - "Classify: {'sepal_length': 5.1, 'sepal_width': 3.5}"
+  
+  agent_config:
+    # Agent type determines which handler to use
+    agent_type: "ml_model"
+    
+    # Handler-specific configuration
+    handler_config:
+      # ML Model configuration
+      model_path: "${MODEL_PATH:./models/iris_rf_model.pkl}"
+      model_type: "sklearn"  # sklearn, pytorch, tensorflow, onnx
+      preprocess: "auto"  # auto, custom, none
+    
+    # Input/Output transformation
+    input_transformation:
+      type: "auto"  # auto, json, text, custom, none
+    
+    output_transformation:
+      type: "auto"  # auto, format, json, custom, none
+      # Optional format template:
+      # format_template: "**Prediction:** {prediction}\n**Confidence:** {confidence:.2%}"
+
+

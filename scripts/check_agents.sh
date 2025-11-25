@@ -39,6 +39,11 @@ check_agent 10004 "Image Caption Agent" "http://localhost:10004" || all_ok=false
 check_agent 10005 "Iris Classifier Agent" "http://localhost:10005" || all_ok=false
 check_agent 10003 "Orchestrator" "http://localhost:10003" || all_ok=false
 
+# Check external agents if configured
+# Uncomment and add your external agent ports as needed
+# check_agent 10008 "REST API Example" "http://localhost:10008" || all_ok=false
+# check_agent 10009 "ML Model Example" "http://localhost:10009" || all_ok=false
+
 echo ""
 echo "=========================================="
 

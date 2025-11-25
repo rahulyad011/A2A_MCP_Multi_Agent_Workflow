@@ -1,4 +1,4 @@
-"""Agent Executor for the External API Agent."""
+"""Base executor for external agents."""
 from typing import override
 
 from a2a.server.agent_execution import AgentExecutor, RequestContext
@@ -10,14 +10,14 @@ from a2a.types import (
     TaskStatusUpdateEvent,
 )
 from a2a.utils import new_text_artifact
-from src.agents.external_api_agent.agent import ExternalAPIAgent
-from src.utils.config_loader import ConfigLoader
+
+from src.agents.external_agent.base.base_agent import BaseExternalAgent
 
 
-class ExternalAPIAgentExecutor(AgentExecutor):
-    """Executor for the External API Agent.
+class BaseExternalAgentExecutor(AgentExecutor):
+    """Base executor for external agents.
     
-    This executor bridges the ExternalAPIAgent with the A2A protocol.
+    This executor bridges the BaseExternalAgent with the A2A protocol.
     It handles:
     - Extracting user input from A2A context
     - Calling the agent's stream_response method
@@ -25,28 +25,17 @@ class ExternalAPIAgentExecutor(AgentExecutor):
     - Managing task lifecycle
     """
     
-    def __init__(self, config: dict | None = None):
-        """Initialize the executor with the external API agent.
+    def __init__(self, agent: BaseExternalAgent, artifact_name: str = 'external_agent_result'):
+        """Initialize the executor with an external agent.
         
         Args:
-            config: Optional configuration dictionary. If None, loads from config file.
+            agent: BaseExternalAgent instance
+            artifact_name: Name for the artifact in A2A events
         """
-        print("[DEBUG] Initializing ExternalAPIAgentExecutor")
-        
-        # Load configuration
-        if config is None:
-            config_loader = ConfigLoader()
-            try:
-                agent_config = config_loader.load_agent_config("external_api_agent")
-                config = agent_config.agent_config
-            except Exception as e:
-                print(f"[DEBUG] Warning: Could not load config, using defaults: {e}")
-                config = {}
-        
-        # Initialize agent with config
-        self.agent = ExternalAPIAgent(config)
-        
-        print("[DEBUG] ExternalAPIAgentExecutor ready")
+        print("[DEBUG] Initializing BaseExternalAgentExecutor")
+        self.agent = agent
+        self.artifact_name = artifact_name
+        print("[DEBUG] BaseExternalAgentExecutor ready")
     
     @override
     async def execute(
@@ -54,7 +43,7 @@ class ExternalAPIAgentExecutor(AgentExecutor):
         context: RequestContext,
         event_queue: EventQueue,
     ) -> None:
-        """Execute the external API agent with the given context.
+        """Execute the external agent with the given context.
         
         This method:
         1. Extracts user input from A2A context
@@ -66,7 +55,7 @@ class ExternalAPIAgentExecutor(AgentExecutor):
             context: Request context containing the user query
             event_queue: Queue for sending events back to the client
         """
-        print(f"[DEBUG] ExternalAPIAgentExecutor.execute() called")
+        print(f"[DEBUG] BaseExternalAgentExecutor.execute() called")
         print(f"[DEBUG] Context ID: {context.context_id}")
         print(f"[DEBUG] Task ID: {context.task_id}")
         
@@ -78,8 +67,13 @@ class ExternalAPIAgentExecutor(AgentExecutor):
             print("[DEBUG] ERROR: No message provided in context")
             raise Exception('No message provided')
         
+        # Ensure agent is initialized
+        if not self.agent.handler.is_initialized():
+            print("[DEBUG] Agent not initialized, initializing now...")
+            await self.agent.initialize()
+        
         # Stream response from agent
-        print("[DEBUG] Starting to stream response from External API agent")
+        print("[DEBUG] Starting to stream response from external agent")
         async for event in self.agent.stream_response(query):
             print(f"[DEBUG] Streaming chunk: done={event['done']}, content_length={len(event['content'])}")
             
@@ -88,7 +82,7 @@ class ExternalAPIAgentExecutor(AgentExecutor):
                 context_id=context.context_id,  # type: ignore
                 task_id=context.task_id,  # type: ignore
                 artifact=new_text_artifact(
-                    name='external_api_result',
+                    name=self.artifact_name,
                     text=event['content'],
                 ),
             )
@@ -107,18 +101,19 @@ class ExternalAPIAgentExecutor(AgentExecutor):
             final=True,
         )
         await event_queue.enqueue_event(status)
-        print("[DEBUG] ExternalAPIAgentExecutor.execute() finished")
+        print("[DEBUG] BaseExternalAgentExecutor.execute() finished")
     
     @override
     async def cancel(
         self, context: RequestContext, event_queue: EventQueue
     ) -> None:
         """Cancel the current task (not supported)."""
-        print("[DEBUG] ExternalAPIAgentExecutor.cancel() called - not supported")
+        print("[DEBUG] BaseExternalAgentExecutor.cancel() called - not supported")
         raise Exception('cancel not supported')
     
-    async def cleanup(self):
+    async def cleanup(self) -> None:
         """Cleanup resources."""
-        if hasattr(self, 'agent'):
+        if hasattr(self, 'agent') and self.agent:
             await self.agent.cleanup()
+
 

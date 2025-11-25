@@ -1,4 +1,11 @@
-"""Main entry point for the External API Agent server."""
+"""Main entry point for external agent server.
+
+This is a template file. To create a new agent:
+1. Copy this template to agents/your_agent_name/main.py
+2. Update the agent_name variable
+3. Create a config file at config/agents/your_agent_name.yaml
+4. Run: python agents/your_agent_name/main.py
+"""
 from a2a.server.apps import A2AStarletteApplication
 from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
@@ -7,8 +14,19 @@ from a2a.types import (
     AgentCard,
     AgentSkill,
 )
-from src.agents.external_api_agent.executor import ExternalAPIAgentExecutor
+
 from src.utils.config_loader import ConfigLoader
+
+# Update this to match your agent name
+AGENT_NAME = "your_agent_name"
+
+# Import will be updated when copying template
+# Uncomment and update the import path:
+# from src.agents.external_agent.agents.your_agent_name.executor import ExternalAgentExecutor
+
+# For now, define a placeholder (will be replaced when copying template)
+def ExternalAgentExecutor():
+    raise NotImplementedError("Please update the import in main.py after copying the template")
 
 
 def create_agent_card_from_config() -> AgentCard:
@@ -18,15 +36,15 @@ def create_agent_card_from_config() -> AgentCard:
         AgentCard object with agent metadata
     """
     config_loader = ConfigLoader()
-    agent_config = config_loader.load_agent_config("external_api_agent")
+    agent_config = config_loader.load_agent_config(AGENT_NAME)
     
     # Convert skills from config
     skills = []
     for skill_data in agent_config.skills:
         skill = AgentSkill(
-            id=skill_data.get('id', 'external_api'),
-            name=skill_data.get('name', 'External API'),
-            description=skill_data.get('description', 'Call external REST API'),
+            id=skill_data.get('id', 'default_skill'),
+            name=skill_data.get('name', 'Default Skill'),
+            description=skill_data.get('description', 'Agent skill'),
             tags=skill_data.get('tags', []),
             examples=skill_data.get('examples', []),
         )
@@ -50,7 +68,7 @@ def create_agent_card_from_config() -> AgentCard:
 
 
 if __name__ == '__main__':
-    print("[DEBUG] Starting External API Agent server...")
+    print(f"[DEBUG] Starting {AGENT_NAME} server...")
     
     # Load configuration
     try:
@@ -62,20 +80,17 @@ if __name__ == '__main__':
         print(f"[DEBUG] Warning: Could not load config, using defaults: {e}")
         # Fallback to default configuration
         skill = AgentSkill(
-            id='external_api',
-            name='External API',
-            description='Call external REST API endpoint',
-            tags=['api', 'rest', 'http'],
-            examples=[
-                'Query external API',
-                'Call API endpoint',
-            ],
+            id='default_skill',
+            name='Default Skill',
+            description='Agent skill',
+            tags=['external'],
+            examples=['Example query'],
         )
         
         agent_card = AgentCard(
-            name='External API Agent',
-            description='Sample agent that wraps an external REST API endpoint',
-            url='http://localhost:10006/',
+            name=f'{AGENT_NAME} Agent',
+            description=f'External agent: {AGENT_NAME}',
+            url=f'http://localhost:10007/',
             version='1.0.0',
             default_input_modes=['text'],
             default_output_modes=['text'],
@@ -86,7 +101,7 @@ if __name__ == '__main__':
     # Create request handler with the agent executor
     print("[DEBUG] Creating request handler...")
     request_handler = DefaultRequestHandler(
-        agent_executor=ExternalAPIAgentExecutor(),
+        agent_executor=ExternalAgentExecutor(),
         task_store=InMemoryTaskStore(),
     )
     
@@ -99,25 +114,20 @@ if __name__ == '__main__':
     # Get port from config or use default
     try:
         config_loader = ConfigLoader()
-        agent_config = config_loader.load_agent_config("external_api_agent")
+        agent_config = config_loader.load_agent_config(AGENT_NAME)
         port = agent_config.port
     except Exception:
-        port = 10006  # Default port
+        port = 10007  # Default port
     
     # Start the server
     print(f"[DEBUG] Starting server on http://0.0.0.0:{port}")
     print("=" * 60)
-    print("🌐 External API Agent is running!")
+    print(f"🌐 {agent_card.name} is running!")
     print("=" * 60)
     print(f"Access the agent at: http://localhost:{port}")
     print()
-    print("💡 This is a sample implementation showing how to:")
-    print("   - Wrap an external REST API")
-    print("   - Transform input/output formats")
-    print("   - Integrate with the orchestrator")
-    print()
-    print("⚠️  Configure your API URL in:")
-    print("   config/agents/external_api_agent.yaml")
+    print("💡 This agent uses the external agent framework")
+    print("   Configure it in: config/agents/{AGENT_NAME}.yaml")
     print("=" * 60)
     
     import uvicorn
