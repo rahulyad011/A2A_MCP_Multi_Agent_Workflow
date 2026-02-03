@@ -1,0 +1,98 @@
+[
+  {
+    "text": "Python is a high-level, interpreted programming language known for its simplicity and readability. It supports multiple programming paradigms including procedural, object-oriented, and functional programming. Python's design philosophy emphasizes code readability with its notable use of significant whitespace.",
+    "metadata": {
+      "topic": "Python Programming",
+      "category": "Programming Languages",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "Machine learning is a subset of artificial intelligence that focuses on building systems that can learn from data. Common algorithms include linear regression, decision trees, random forests, support vector machines, and neural networks. Machine learning is used in various applications like image recognition, natural language processing, and recommendation systems.",
+    "metadata": {
+      "topic": "Machine Learning",
+      "category": "Artificial Intelligence",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "Vector databases store data as high-dimensional vectors, enabling efficient similarity search. They are commonly used in RAG (Retrieval Augmented Generation) systems to find relevant context for language models. Popular vector databases include ChromaDB, Pinecone, Weaviate, and Milvus.",
+    "metadata": {
+      "topic": "Vector Databases",
+      "category": "Databases",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "The A2A (Agent-to-Agent) protocol enables communication between AI agents. It uses a JSON-RPC based messaging system to exchange tasks, messages, and artifacts between different agent systems. The protocol supports streaming responses, multiple message parts (text, data), and agent discovery via agent cards.",
+    "metadata": {
+      "topic": "A2A Protocol",
+      "category": "Agent Communication",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "ChromaDB is an open-source embedding database designed for AI applications. It provides a simple API for storing and querying embeddings, making it ideal for building RAG systems. ChromaDB supports persistent storage, metadata filtering, and various distance metrics for similarity search.",
+    "metadata": {
+      "topic": "ChromaDB",
+      "category": "Databases",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "Jupyter notebooks are interactive computing environments that combine code, visualizations, and narrative text. They are widely used for data analysis, machine learning experimentation, and educational purposes. Notebooks support multiple programming languages through kernels, with Python being the most popular.",
+    "metadata": {
+      "topic": "Jupyter Notebooks",
+      "category": "Development Tools",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "Natural Language Processing (NLP) is a field of AI that focuses on the interaction between computers and human language. It includes tasks like text classification, named entity recognition, sentiment analysis, machine translation, and question answering. Modern NLP heavily relies on transformer models like BERT and GPT.",
+    "metadata": {
+      "topic": "Natural Language Processing",
+      "category": "Artificial Intelligence",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "The Random Forest algorithm is an ensemble learning method that constructs multiple decision trees during training and outputs the mode of the classes (classification) or mean prediction (regression) of the individual trees. It's robust to overfitting and works well with high-dimensional data.",
+    "metadata": {
+      "topic": "Random Forest",
+      "category": "Machine Learning Algorithms",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "REST APIs (Representational State Transfer Application Programming Interfaces) are web services that follow REST architectural principles. They use HTTP methods (GET, POST, PUT, DELETE) to perform operations on resources. REST APIs are stateless, cacheable, and widely used for building web services.",
+    "metadata": {
+      "topic": "REST APIs",
+      "category": "Web Development",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "Docker is a platform for developing, shipping, and running applications in containers. Containers package an application with all its dependencies, ensuring it runs consistently across different environments. Docker simplifies deployment, scaling, and management of applications.",
+    "metadata": {
+      "topic": "Docker",
+      "category": "DevOps",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "The Iris dataset is a classic dataset in machine learning, containing measurements of 150 iris flowers from three species: setosa, versicolor, and virginica. Each sample has four features: sepal length, sepal width, petal length, and petal width. It's commonly used for classification tasks.",
+    "metadata": {
+      "topic": "Iris Dataset",
+      "category": "Machine Learning Datasets",
+      "source": "Educational Content"
+    }
+  },
+  {
+    "text": "Streamlit is an open-source Python library for creating web applications for machine learning and data science projects. It allows developers to turn data scripts into shareable web apps with minimal code. Streamlit supports interactive widgets, real-time updates, and easy deployment.",
+    "metadata": {
+      "topic": "Streamlit",
+      "category": "Development Tools",
+      "source": "Educational Content"
+    }
+  }
+]
