@@ -1,0 +1,48 @@
+agent:
+  name: "NewsAPI Agent"
+  description: "REST API agent for fetching latest news articles from NewsAPI.org"
+  version: "1.0.0"
+  port: 10012
+  url: "http://localhost:10012"
+  
+  capabilities:
+    streaming: true
+    input_modes: ["text"]
+    output_modes: ["text"]
+  
+  skills:
+    - id: "news_query"
+      name: "News Query"
+      description: "Get latest news articles about any topic from the last 7 days"
+      tags: ["news", "api", "rest", "newsapi", "articles", "headlines"]
+      examples:
+        - "Latest news about Artificial Intelligence"
+        - "What is happening with technology?"
+        - "News about climate change"
+        - "Top news on machine learning"
+        - "Latest updates on space exploration"
+  
+  agent_config:
+    # Agent type: rest_api
+    agent_type: "rest_api"
+    
+    # REST API handler configuration
+    handler_config:
+      # NewsAPI Everything endpoint
+      api_url: "https://newsapi.org/v2/everything"
+      method: "GET"  # NewsAPI uses GET with query parameters
+      timeout: 30.0
+      headers:
+        Accept: "application/json"
+      # No auth header needed - API key goes in query params (apiKey)
+      auth:
+        type: "none"
+    
+    # Input transformation: custom (extracts topic from text)
+    input_transformation:
+      type: "custom"
+    
+    # Output transformation: custom (formats news articles nicely)
+    output_transformation:
+      type: "custom"
+

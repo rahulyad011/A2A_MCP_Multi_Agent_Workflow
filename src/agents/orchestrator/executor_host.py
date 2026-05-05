@@ -21,12 +21,14 @@ class HostOrchestratorExecutor(AgentExecutor):
         self,
         remote_agent_urls: list[str],
         model_name: str | None = None,
+        llm_callable=None,
     ):
         """Initialize the executor with the host orchestrator.
         
         Args:
             remote_agent_urls: List of URLs for remote A2A agents
             model_name: Optional LLM model name
+            llm_callable: Optional custom LLM callable (e.g., ChatOCIGenAI instance)
         """
         print("[DEBUG] Initializing HostOrchestratorExecutor")
         print(f"[DEBUG] Remote agent URLs: {remote_agent_urls}")
@@ -39,6 +41,7 @@ class HostOrchestratorExecutor(AgentExecutor):
             remote_agent_urls=remote_agent_urls,
             httpx_client=self.httpx_client,
             model_name=model_name,
+            llm_callable=llm_callable,
         )
         
         print("[DEBUG] HostOrchestratorExecutor initialized")
@@ -77,9 +80,11 @@ class HostOrchestratorExecutor(AgentExecutor):
         
         try:
             # Use host orchestrator to route query with LLM
+            # Pass the original message to preserve image parts
             print("[DEBUG] Calling host.route_query()...")
+            original_message = context.message if context.message else None
             
-            async for event in self.host.route_query(query):
+            async for event in self.host.route_query(query, original_message=original_message):
                 print(f"[DEBUG] Streaming chunk: done={event['done']}, content_length={len(event['content'])}")
                 
                 # Stream to client
